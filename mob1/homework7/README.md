@@ -18,9 +18,8 @@ flutter run -d web-server --web-hostname localhost --web-port 8088
 Test-Path "$env:LOCALAPPDATA\Android\Sdk\ndk\28.2.13676358\source.properties"
 ```
 Должно быть True. Не создавайте source.properties вручную и не удаляйте исправные NDK.
-2. Из папки проекта:
+2. Из папки проекта, без `flutter clean` (оно может удалить заметки Windows):
 ```powershell
-flutter clean
 flutter pub get
 flutter devices
 flutter run -d emulator-5554
@@ -35,6 +34,8 @@ flutter pub get
 flutter run -d windows
 ```
 Windows использует sqflite_common_ffi. Android использует нативный sqflite.
+
+**Важно:** в старой/текущей версии Windows база `notes.db` по умолчанию находится в `.dart_tool/sqflite_common_ffi/databases` относительно рабочей папки. Команда `flutter clean` удаляет `.dart_tool`. Перед очисткой закройте приложение и сохраните всю папку `databases` с файлами SQLite и их sidecars вне проекта. Для проверки Android используйте отдельную копию проекта; сначала попробуйте переустановить требуемый NDK без очистки. Не публикуйте базу с заметками на GitHub.
 
 ## Проверка
 ```sh
