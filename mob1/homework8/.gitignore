@@ -1,0 +1,9 @@
+.dart_tool/
+build/
+.flutter-plugins-dependencies
+.idea/
+*.iml
+
+# Recreate matching SQLite web assets with the setup command.
+/web/sqlite3.wasm
+/web/sqflite_sw.js
