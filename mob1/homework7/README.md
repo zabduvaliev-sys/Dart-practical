@@ -1,10 +1,13 @@
 # Homework 7 — ToDo List
 Продолжение учебного проекта Lesson 7. Онбординг и тема в SharedPreferences; список и подробный просмотр, создание, редактирование долгим нажатием и удаление с подтверждением. SQLite хранит записи по ID. Flutter UI, Android + Windows + Web.
 
+## Версия Flutter для проверки
+Проверки и web-сборка выполнены на Flutter **3.50.4 / Dart 3.14.4**. Зафиксированные версии пакетов в `pubspec.lock` требуют более новой SDK, чем ранее установленная Flutter 3.44.8. Для воспроизводимой проверки используйте [Flutter SDK 3.50.4 для Windows](https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.50.4-stable.zip), распакованную отдельно (не обновляйте глобальный Flutter других проектов). Выполняйте команды ниже с явным путём к `flutter.bat` и `dart.bat` этой SDK либо добавьте её `bin` в PATH только текущего PowerShell. Сначала проверьте `flutter --version`, затем `flutter pub get --enforce-lockfile`. Если проверка lockfile не проходит, не удаляйте и не обновляйте его автоматически. Для проверки Android и Windows используйте отдельную копию проекта и не переносите в GitHub пользовательскую SQLite-базу.
+
 ## Запуск на Windows (Chrome)
 В PowerShell из папки проекта:
 ```powershell
-flutter pub get
+flutter pub get --enforce-lockfile
 dart run sqflite_common_ffi_web:setup
 flutter run -d web-server --web-hostname localhost --web-port 8088
 ```
@@ -20,7 +23,7 @@ Test-Path "$env:LOCALAPPDATA\Android\Sdk\ndk\28.2.13676358\source.properties"
 Должно быть True. Не создавайте source.properties вручную и не удаляйте исправные NDK.
 2. Из папки проекта, без `flutter clean` (оно может удалить заметки Windows):
 ```powershell
-flutter pub get
+flutter pub get --enforce-lockfile
 flutter devices
 flutter run -d emulator-5554
 ```
@@ -30,7 +33,7 @@ flutter run -d emulator-5554
 Установите Visual Studio (не VS Code), workload Desktop development with C++, затем:
 ```powershell
 flutter doctor -v
-flutter pub get
+flutter pub get --enforce-lockfile
 flutter run -d windows
 ```
 Windows использует sqflite_common_ffi. Android использует нативный sqflite.
