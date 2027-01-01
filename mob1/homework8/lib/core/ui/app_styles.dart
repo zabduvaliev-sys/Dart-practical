@@ -24,5 +24,6 @@ abstract final class AppText {
     fontWeight: FontWeight.w500,
     height: 1.45,
   );
-  static const label = TextStyle(fontSize: 14, fontWeight: FontWeight.w600);
+  static const label = TextStyle(
+      fontFamily: 'Manrope', fontSize: 14, fontWeight: FontWeight.w600);
 }
