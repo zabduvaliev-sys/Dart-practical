@@ -16,18 +16,29 @@ flutter run -d web-server --web-hostname localhost --web-port 8088
 В архиве присутствуют платформенные файлы. После изменения версий пакетов повторите setup: он генерирует `web/sqlite3.wasm` и `web/sqflite_sw.js`. Web использует реальную SQLite WASM, а не JSON в SharedPreferences.
 
 ## Android
-1. Android Studio → Tools → SDK Manager → SDK Tools → Show Package Details → NDK (Side by side) → выбрать **28.2.13676358**, если именно эту версию требует Gradle. Если сборка требует другую версию, установить её. После завершения проверьте наличие:
+1. В отдельной копии проекта выполните `flutter doctor -v`. Проверьте фактические пути Android SDK и Java (JDK 17 или выше, совместимая с Gradle 8.14). Android Studio → Tools → SDK Manager → SDK Tools → Show Package Details → NDK (Side by side) → установить **28.2.13676358**, если именно эту версию требует Gradle. Например, для стандартной папки SDK:
 ```powershell
 Test-Path "$env:LOCALAPPDATA\Android\Sdk\ndk\28.2.13676358\source.properties"
 ```
-Должно быть True. Не создавайте source.properties вручную и не удаляйте исправные NDK.
-2. Из папки проекта, без `flutter clean` (оно может удалить заметки Windows):
+Должно быть True. Если SDK находится в другом месте, используйте путь из doctor. Не создавайте source.properties вручную и не удаляйте исправные NDK.
+2. Соберите APK отдельно, без `flutter clean` (оно может удалить заметки Windows):
 ```powershell
 flutter pub get --enforce-lockfile
-flutter devices
-flutter run -d emulator-5554
+flutter build apk --debug --no-pub
 ```
-Если номер эмулятора отличается, используйте указанный в `flutter devices`. Android Gradle использует `flutter.ndkVersion`, а не произвольную версию. Если Flutter предложит обновить платформенные файлы под вашу версию SDK, сделайте резервную копию и используйте `flutter create --platforms=android,windows,web .`.
+3. Для теста создайте новый виртуальный телефон в Android Studio (Device Manager), не очищайте существующий. Найдите его серийный номер через ADB:
+```powershell
+$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+& $adb devices -l
+```
+Подставьте фактический путь SDK и серийный номер нового эмулятора, например:
+```powershell
+$serial = "emulator-5554"
+& $adb -s $serial shell pm path kg.geeks.lesson7_todo
+& $adb -s $serial install -t -r build/app/outputs/flutter-apk/app-debug.apk
+```
+На новом эмуляторе пакет не должен быть установлен до теста. Если используете уже имеющуюся установку, `-r` обновляет её с сохранением данных. При ошибке установки остановитесь: **не удаляйте приложение, не очищайте его данные и не используйте `flutter run` для обхода ошибки** (Flutter при неудачном обновлении может автоматически удалить старую версию). Не запускайте тест на неподтверждённом устройстве. Откройте приложение из меню эмулятора, выполните сценарий проверки ниже, затем остановите приложение и снова откройте его из меню без переустановки.
+Android Gradle использует `flutter.ndkVersion`; ошибка NDK не требует изменения версий Gradle или Kotlin.
 
 ## Windows (desktop)
 Установите Visual Studio (не VS Code), workload Desktop development with C++, затем:
